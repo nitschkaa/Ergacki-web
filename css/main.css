@@ -1,0 +1,324 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  font-weight: 400; /* Regular */
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0;
+  position: relative; /* Нужно для позиционирования псевдоэлемента */
+  min-height: 100vh; /* Минимальная высота на весь экран */
+}
+
+.container {
+  position: relative; /* Это ОЧЕНЬ важно! Создает "точку отсчета" для абсолютного позиционирования внутри */
+  min-height: 100px; /* Минимальная высота на весь экран */
+  z-index: 1;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box; /* Чтобы padding не увеличивал общий размер */
+}
+
+a {
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+.wrapper {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.container img {
+  width: 100%;
+  position: relative;
+}
+
+.logo {
+  display: inline-block; /* Чтобы к логотипу можно было применять отступы */
+}
+
+.logo img {
+  height: 19px;
+  width: 170px; /* Сохраняем пропорции изображения */
+  position: relative;
+}
+
+.header-content {
+  position: relative; /* Поднимаем над фоном */
+  z-index: 2; /* Должен быть выше z-index фона */
+
+  /* Это то, что поднимет ваш контент вверх */
+  display: flex;
+  justify-content: space-between; /* Лого слева, навигация справа */
+  align-items: center; /* Выравниваем по вертикали по центру */
+  padding: 30px 50px; /* Отступы от краев экрана */
+  box-sizing: border-box; /* Важно! Чтобы padding не ломал ширину */
+
+  /* Если нужно прикрепить к самому верху */
+  width: 100%;
+}
+
+header nav {
+  float: right;
+  display: flex;
+  gap: 34px;
+}
+
+header nav .item {
+  border: 1px solid #ffffff;
+  border-radius: 30px;
+  padding: 5px 10px 5px 10px;
+  background-color: rgba(0, 0, 0, 0.2);
+  text-transform: uppercase;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 36px 156px 0 156px;
+}
+
+.hero {
+  position: relative;
+  height: 100vh;
+  background-image: url("/img/Фотография Ергаки 1.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hero-text {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 150px;
+}
+
+.hero-text h1 {
+  text-align: left;
+  font-size: 100px;
+  font-weight: 700;
+  line-height: 100px;
+  padding-left: 160px;
+}
+
+.hero-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end; /* прижимаем вправо */
+  margin-top: 40px; /* небольшой отступ от заголовков */
+  padding-right: 160px; /* отступ справа как в макете */
+  position: relative; /* для смещения */
+  top: -180px;
+}
+
+.hero-group {
+  border: 1px solid #ffffff;
+  border-radius: 10px;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 360px;
+  height: 124px;
+  margin-left: 10px;
+  padding: 0 20px;
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.hero__bullet {
+  display: flex;
+  flex-direction: column; /* иконка сверху, текст снизу */
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.hero__bullet:not(:last-child) {
+  border-right: 2px solid #fff; /* сама линия */
+  height: 20%; /* длина линии относительно блока */
+  align-self: center; /* выравнивание по центру */
+}
+.hero-group .item img {
+  padding: 40px 0;
+  margin: 0;
+}
+
+.hero-text .btn {
+  display: block;
+  margin: 28px 0;
+  width: 360px;
+  height: 43px;
+  border-radius: 10px;
+}
+
+.btn {
+  padding: 15px 40px;
+  background: #a6e22e;
+  justify-content: right;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+/* Елки */
+
+.forest {
+  position: absolute;
+  bottom: -150px;
+  left: 0;
+  width: 100%; /* растягиваем по ширине экрана */
+  height: 700px; /* пропорции сохраняются */
+  object-fit: cover; /* чтобы не искажалось */
+  z-index: 3;
+}
+
+/* Секция про тур */
+.hero-info {
+  background: #fff;
+  padding: 220px 50px 50px;
+  position: relative;
+  z-index: 2;
+}
+
+.about {
+  position: relative;
+  background: #fff; /* Белый фон */
+  z-index: 2; /* Белая секция между фоном hero и елками */
+  padding-top: 220px; /* Большой отступ, чтобы контент начался ниже елок */
+}
+
+/* страница с инфой */
+
+.about {
+  display: flex; /* включаем flex */
+  align-items: flex-start; /* прижимаем содержимое к верху */
+  gap: 100px; /* расстояние между картинкой и текстом */
+  max-width: 1600px; /* ограничиваем ширину всей секции (по желанию) */
+  padding: 2rem; /* отступы внутри секции */
+  margin: 200px auto 0 auto; /* <--- сдвигаем вниз на 100px */
+}
+
+.about-img img {
+  width: 525px;
+  height: 789px;
+  padding-right: 70px;
+  padding-bottom: 126px;
+}
+
+.text-about {
+  text-align: left; /* выравниваем текст по левому краю */
+  display: flex;
+  flex-direction: column; /* чтобы всё шло сверху вниз */
+  justify-content: flex-start; /* прижимаем текст к верху */
+  gap: 1rem; /* расстояние между элементами */
+  width: 510px;
+  height: 677px;
+  margin-left: 194px;
+}
+
+.text-about h2 {
+  font-size: 60px;
+  font-weight: 600;
+  color: #2a4a56;
+  line-height: 1; /* убирает лишние отступы между строками */
+  margin: 0; /* убираем стандартные отступы браузера */
+  padding: 0;
+}
+
+.text-about h2 p {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2f2f2f;
+}
+
+.text-about .btn {
+  display: block;
+  margin: 28px 0;
+  width: 465px;
+  height: 41.5px;
+  border-radius: 10px;
+}
+
+/* footer */
+
+footer {
+  width: 100%;
+  background-color: #2f2f2f;
+}
+
+.cta {
+  height: 300px; /* 👈 фиксируем высоту футера */
+  display: flex;
+  justify-content: space-between; /* 👈 текст слева, остальное справа */
+  align-items: center; /* выравниваем всё по вертикали */
+  padding: 10px 0; /* отступы слева/справа */
+  max-width: 1200px; /* чтобы на больших экранах не растягивалось слишком */
+  margin: 0 auto; /* центрируем по горизонтали */
+  justify-content: space-between; /* текст слева, блок с картинкой и ссылками справа */
+}
+
+.cta-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0rem;
+  color: white; /* делаем текст видимым */
+  font-size: 40px;
+  font-weight: 600;
+  transform: translateX(-200px);
+}
+
+.cta-text h2 {
+  line-height: 1; /* убирает лишние отступы между строками */
+  margin: 0; /* убираем стандартные отступы браузера */
+  padding: 0;
+  text-align: left; /* сдвигаем текст влево */
+}
+
+.blocks {
+  display: flex;
+  flex-direction: column; /* картинка сверху, ссылки снизу */
+  align-items: flex-end; /* всё выравнено по правому краю */
+}
+
+.blocks img {
+  width: 208px; /* можно настроить размер */
+  height: 40px;
+  object-fit: contain;
+  margin-bottom: 98px;
+}
+
+.blocks h4 {
+  margin: 0;
+  color: white;
+  text-align: right; /* текст по правому краю */
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.text-one {
+  color: #a6e22e;
+  font-size: 60px;
+  font-weight: 600;
+}
